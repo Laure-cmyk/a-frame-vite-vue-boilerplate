@@ -22,7 +22,7 @@
         position="0 1.65 0"
       >
         <a-entity
-          geometry="primitive: circle; radius: 0.0003;"
+          geometry="primitive: ring; radius-inner: 0.0009; radius-outer: 0.0015"
           material="shader: flat; color: white;"
           cursor
           raycaster="far: 4; objects: [clickable]; showLine: false;"

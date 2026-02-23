@@ -85,6 +85,11 @@
             under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>
           </dd>
 
+          <dt><dd>
+            "Trimsheet_01" (https://skfb.ly/6xH99) by Tom is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+            "Sci-fi door prob" (https://skfb.ly/oNFOD) by Lizaveta Lubskaya is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+          </dd></dt>
+
           <dt>
             <a href="https://sketchfab.com/3d-models/3d-gallery-for-vr-projects-68f77ed8558c4bd59e0a13e2cc9d1fd1" target="_blank">Physic room model</a>
           </dt><dd>
