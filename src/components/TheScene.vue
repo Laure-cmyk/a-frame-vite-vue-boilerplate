@@ -1,115 +1,412 @@
 <script setup>
-  import { ref } from 'vue';
-  import '../aframe/clickable.js';
+import { ref, onMounted } from "vue";
 
-  import TheCameraRig from './TheCameraRig.vue';
+import "../aframe/clickable.js";
+import "../aframe/bloom.js";
+import "../aframe/duplicate.js";
+import "../aframe/camera-tween.js"
+import "../aframe/simple-grab.js"
+import "../aframe/obb-collider-load.js"
 
-  import '../aframe/my-hexagon-tessellation.js';
-  import '../aframe/bloom.js';
-  import '../aframe/duplicate.js';
+import TheCameraRig from "./TheCameraRig.vue";
 
-  const allAssetsLoaded = ref(false);
+import TheCorridor from "./TheCorridor.vue";
+import TheGoalRoom from "./TheGoalRoom.vue";
+import TheStartRoom from "./TheStartRoom.vue";
+
+const allAssetsLoaded = ref(false);
+const laserHit = ref(false);
+const laserOn = ref(true);
+
+function startAudio() {
+  const music = document.getElementById("bg-music");
+  if (music && music.components.sound) {
+    music.components.sound.playSound();
+  }
+}
+
+function handleCol(){
+    console.log("collision detected !");
+    laserHit.value = true;
+    laserOn.value = false;
+    document.getElementById("camera-rig").setAttribute("camera-tween", "enabled", false);
+    document.getElementById("bg-music").components.sound.pauseSound();
+        /* document.getElementById("gameover-text").setAttribute("visible", true); */
+
+    setTimeout(() => {
+      window.location.reload();
+    }, 4000)
+  }
+
+  onMounted(() => {
+  document.querySelector('a-scene').addEventListener('enter-scene', startAudio);
+});
+
 </script>
 
 <template>
-  <a-scene
+  <a-scene 
   background="color: #a3d0ed"
-  bloom
-  >
-
+  bloom 
+  stats>
     <a-assets @loaded="allAssetsLoaded = true">
-      <img id="sky-texture" :src="`assets/citrus_orchard_road_puresky.jpg`">
-      <a-asset-item id="hill-glb" src="assets/mini_hill_1.glb"></a-asset-item>
+      <audio id="playing" src="assets/dpatterson_composer-retro-arcade-gamer-acid-26-465385.mp3"></audio>
       <a-asset-item id="trim" src="assets/trimsheet_01.glb"></a-asset-item>
-      <a-asset-item id="door" src="assets/sci-fi_door_prob.glb"></a-asset-item>
+      <a-asset-item id="diamond" src="assets/diamond_001.glb"></a-asset-item>
+      <a-asset-item id="startfloor" src="assets/sci-fi_floor_panel.glb"></a-asset-item>
+      <img id="metalcell" src="`/assets/metal_grate_rusty_disp_4k.png`"></img>
+      <img id="skidfloor" src="`/assets/anti_skid_tiles_diff_4k.jpg`"></img>
     </a-assets>
 
     <template v-if="allAssetsLoaded">
-      <!-- <a-entity
-      geometry="primitive: plane"
-      rotation="0 -90 0"
-      position="-1 0 0"
-      material="color: grey; metalness: 1; roughness: 0.2; fog: none; metalnessMap: fibers"
-      id="wall"
-      height="2"
-      width="0.5"
-      ></a-entity> -->
-      <!-- <a-box
-      duplicate="rows: 3; cols: 1; gap: 3"
-      position="0 0 -10"></a-box> -->
-     
-      <a-entity 
-      light="type: point; intensity: 2; color: #41096D" 
-      position="0 1.8 4"></a-entity>
 
-      <a-entity 
-      light="type: point; intensity: 2; color: #41096D" 
-      position="0 1.8 0"></a-entity>
-
-      <a-entity 
-      light="type: point; intensity: 2; color: #41096D;" 
-      position="0 1.8 -4"></a-entity>
-
-      <a-entity light="type: directional; intensity: 1; color: #fff;" position="0 0.5 0"></a-entity>
-     
-    <a-entity data-role="nav-mesh">
-      <a-entity
-      geometry="primitive: plane; height: 10; width: 2"
-      rotation="-90 0 0"
-      position="0 0 0"
-      material="color: grey; metalness: 1;"
-      id="floor"
-      ></a-entity></a-entity>
-
-      <a-entity
-      geometry="primitive: plane; height: 10; width: 2"
-      rotation="90 0 0"
-      position="0 2 0"
-      material="color: grey;"
-      id="floor"
-      ></a-entity>
-
-      <a-entity
-      geometry="primitive: plane; height: 2; width: 10;"
-      rotation="0 90 0"
-      position="-1 1 0"
-      material="color: grey;"
-      id="wall"
-      ></a-entity>
-
-      <a-entity
-      geometry="primitive: plane; height: 2; width: 10;"
-      rotation="0 -90 0"
-      position="1 1 0"
-      material="color: grey;"
-      id="wall2"
-      ></a-entity>
-
-      <a-entity
-      duplicate="gltf: #trim; gap: 190; rows: 1; cols: 18;"
-      gltf-model="#trim"
-      position="0.997 1.7177 0"
-      rotation="0 90 0"
-      scale="0.003 0.003 0.003"></a-entity>
-
-      <a-entity
-      gltf-model="#door"
-      position="0 1 0"
-      scale="0.8 0.8 0.8"
-    
+       <!-- Single unified nav-mesh -->
+      <a-entity data-role="nav-mesh">
+        <!-- Start room floor -->
+        <a-entity
+          geometry="primitive: plane; height: 2.5; width: 2.5"
+          rotation="-90 0 0"
+          position="0 0 0"
+          visible="false"
+        ></a-entity>
+        
+        <!-- Corridor floor -->
+        <a-entity
+          geometry="primitive: plane; height: 10; width: 2"
+          rotation="-90 0 0"
+          position="0 0 -6.25"
+          visible="false"
+        ></a-entity>
+        
+        <!-- Goal room floor -->
+        <a-entity
+          geometry="primitive: plane; height: 3; width: 3"
+          rotation="-90 0 0"
+          position="0 0 -12.75"
+          visible="false"
+        ></a-entity>
       </a-entity>
 
+      <!-- Audio SFX & Music -->
+
+      <a-entity 
+        id="bg-music"
+        sound="src: #playing; loop: true; volume: 0.2; positional: false"></a-entity>
+
+      <TheStartRoom />
+
+      <a-entity
+        light="type: directional; intensity: 1; color: #fff;"
+        position="0 0.5 0"
+      ></a-entity>
+
+      <!-- Corridor -->
+      <TheCorridor :hit="laserHit" />
+
+      <!-- For Hard Level, scale down gap between lasers -->
+      <!-- Lasers 1st row -->
       <a-cylinder
-      position="0 1 -2"
-      material="color: #970C23; emissive: #DB1233; strenght: 0.4; emissiveIntensity: 7.34; radius: 0.1"
-      radius="0.005"
-      height="2"
-      id="laser"></a-cylinder>
+        position="0 1.2 -1.5"
+        rotation="90 90 0"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="2"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
       
 
+      <!-- Lasers 2nd row -->
+      <a-cylinder
+        position="0 1 -3"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="2"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
 
+      <a-cylinder
+        position="0.3 1 -3"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="2"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
 
-    <!--   <a-entity data-role="nav-mesh">
+      <!-- Lasers 3rd row -->
+
+      <a-cylinder
+        position="0.6 1 -5"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="2"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
+
+      <a-cylinder
+        position="0.8 1 -5"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="2"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
+
+      <a-cylinder
+        position="0.4 1 -5"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="2"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
+
+      <a-cylinder
+        position="-0.6 1 -5"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="2"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
+
+      <a-cylinder
+        position="-0.8 1 -5"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="2"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
+
+      <!-- Laser 4th row -->
+
+      <a-cylinder
+        position="0 1 -6.5"
+        rotation="0 0 70"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="3"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
+
+      <!-- Row 5 -->
+
+      <a-cylinder
+        position="0.1 1 -6.5"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="2"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
+
+      <a-cylinder
+        position="0.2 1 -6.5"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="2"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
+
+      <a-cylinder
+        position="0.3 1 -6.5"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="2"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
+
+      <a-cylinder
+        position="0 1 -6.5"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="2"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
+
+      <a-cylinder
+        position="-0.1 1 -6.5"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="2"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
+
+      <a-cylinder
+        position="-0.2 1 -6.5"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="2"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
+
+      <a-cylinder
+        position="-0.3 1 -6.5"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="2"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
+
+      <!-- 6th row -->
+
+      <a-cylinder
+        position="0 1 -8"
+        rotation="0 0 60"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="3"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
+
+      <a-cylinder
+        position="0 1 -8"
+        rotation="0 0 -60"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="3"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
+
+      <!-- 7th -->
+
+      <a-cylinder
+        position="0 1 -9.5"
+        rotation="90 90 0"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="2"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
+
+      <a-cylinder
+        position="0 1.2 -9.5"
+        rotation="90 90 0"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="2"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
+
+      <a-cylinder
+        position="0 1.4 -9.5"
+        rotation="90 90 0"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="2"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
+
+      <a-cylinder
+        position="0 1.6 -9.5"
+        rotation="90 90 0"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="2"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
+
+      <a-cylinder
+        position="0.8 1 -9.5"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="2"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
+
+      <a-cylinder
+        position="0.4 1 -9.5"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="2"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
+
+      <a-cylinder
+        position="0.2 1 -9.5"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="2"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
+
+      <a-cylinder
+        position="0 1 -9.5"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="2"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
+
+      <a-cylinder
+        position="-0.2 1 -9.5"
+        material="color: #970C23; emissive: #DB1233; emissiveIntensity: 7.34;"
+        radius="0.005"
+        height="2"
+        obb-collider-load
+        @obbcollisionstarted="handleCol()"
+        :visible="laserOn"
+      ></a-cylinder>
+
+      <!-- Goal room -->
+
+      <a-entity
+        light="type: point; intensity: 0.2; color: #fff"
+        position="0 1.7 -6.5"
+      ></a-entity>
+
+      <TheGoalRoom />
+
+      
+
+      <!--   <a-entity data-role="nav-mesh">
         <a-entity
           position="0 -.5 -6.5"
           duplicate="gltf: #hill-glb; entropy: 1; gap: 0; rows: 5; cols: 5;"
@@ -132,6 +429,5 @@
     </template>
 
     <TheCameraRig />
-
   </a-scene>
 </template>

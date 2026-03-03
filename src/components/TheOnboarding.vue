@@ -19,9 +19,9 @@
 <template>
   <div id="onboarding" v-if="showOnboarding">
     <div>
-      <h1>A-Frame + Vite + Vue Boilerplate</h1>
+      <h1>The Heist</h1>
       <p v-if="!loaded">loading...</p>
-      <button v-if="loaded" @click="enterScene()">Enter scene</button>
+      <button v-if="loaded" @click="enterScene()">Begin</button>
       <div class="licences">
         <section>
           <h4>Movement modes support</h4>
@@ -48,54 +48,44 @@
           <dt>
             <i>Included</i>
           </dt>
+          <dt><a href="https://skfb.ly/6xH99" target="_blank">Trimsheet</a></dt>
+          <dd>under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a></dd>
+
+          <dt><a href="https://polyhaven.com/a/anti_skid_tiles" target="_blank">Anti skid tiles</a></dt>
+          <dd>by Amal Kumar</dd>
+          <dd>under <a href="https://creativecommons.org/public-domain/cc0/" target="_blank">CC0</a></dd>
+
+          <dt><a href="https://polyhaven.com/a/metal_grate_rusty" target="_blank">Metal grate rusty</a></dt>
+          <dd>by Dimitrios Savva & Rob Tuytel</dd>
+          <dd>under <a href="https://creativecommons.org/public-domain/cc0/" target="_blank">CC0</a></dd>
+
           <dt>
-            <a href="https://github.com/c-frame/aframe-extras" target="_blank">aframe-extras</a>
+            <a href="https://www.fab.com/listings/c9a2e4b8-1400-4cf7-ba7f-57e4588840bd" target="_blank">Diamond</a>
           </dt><dd>
-            <a href="https://github.com/c-frame/aframe-extras/blob/master/LICENSE" target="_blank">MIT License</a>
+            by <a href="www.fab.com/sellers/ithappy" target="_blank">ithappy</a>
           </dd>
 
           <dt>
-            <a href="https://github.com/c-frame/physx" target="_blank">aframe physx</a>
+            <a href="https://pixabay.com/music//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=465385" target="_blank">Music</a>
           </dt><dd>
-            <a href="https://github.com/c-frame/aframe-extras/blob/master/LICENSE" target="_blank">MIT License</a>
+            by <a href="https://pixabay.com/users/dpatterson_composer-53889519/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=465385" target="_blank">Deane Patterson</a>
+            from <a href="https://pixabay.com/music//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=465385" target="_blank">Pixabay</a>
           </dd>
 
           <dt>
-            <a href="https://github.com/jure/aframe-blink-controls/" target="_blank">aframe-blink-controls</a>
+            <a href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=80493" target="_blank">Sound Effect</a>
           </dt><dd>
-            <a href="https://github.com/jure/aframe-blink-controls/blob/main/LICENSE" target="_blank">MIT License</a>
-          </dd>
-
-          <dt>
-            <a href="https://github.com/diarmidmackenzie/aframe-multi-camera/" target="_blank">aframe-multi-camera</a>
-          </dt><dd>
-            <a href="https://github.com/diarmidmackenzie/aframe-multi-camera/blob/main/LICENSE" target="_blank">MIT License</a>
-          </dd>
-
-          <dt>
-            <a href=" https://github.com/AdaRoseCannon/aframe-xr-boilerplate" target="_blank">simple-navmesh-constraint</a>
-          </dt><dd>
-            By Ada Rose Cannon under MIT License
-          </dd>
-
-          <dt>
-            <a href="https://sketchfab.com/3d-models/vr-gallery-1ac32ed62fdf424498acc146fad31f7e" target="_blank">VR Gallery</a>
-          </dt><dd>
-            by <a href="https://sketchfab.com/mvrc.art" target="_blank">Maxim Mavrichev</a>
-            under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>
+            by <a href="https://pixabay.com/users/freesound_community-46691455/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=80493" target="_blank">freesound_community</a>
+            from <a href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=80493" target="_blank">Pixabay</a>
           </dd>
 
           <dt><dd>
             "Trimsheet_01" (https://skfb.ly/6xH99) by Tom is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
-            "Sci-fi door prob" (https://skfb.ly/oNFOD) by Lizaveta Lubskaya is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+            "Metal Ground Texture" (https://skfb.ly/Ezs7) by torchwurm is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+            "Rusty floor panel" (https://skfb.ly/oESKq) by Serhax is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+            Music by <a href="https://pixabay.com/users/dpatterson_composer-53889519/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=465385">Deane Patterson</a> from <a href="https://pixabay.com/music//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=465385">Pixabay</a>
+            Sound Effect by <a href="https://pixabay.com/users/freesound_community-46691455/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=80493">freesound_community</a> from <a href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=80493">Pixabay</a>
           </dd></dt>
-
-          <dt>
-            <a href="https://sketchfab.com/3d-models/3d-gallery-for-vr-projects-68f77ed8558c4bd59e0a13e2cc9d1fd1" target="_blank">Physic room model</a>
-          </dt><dd>
-            by <a href="https://sketchfab.com/tekuto1s" target="_blank">tekuto1s</a>
-            under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>
-          </dd>
 
         </dl>
       </div>
@@ -129,6 +119,7 @@
     position: absolute;
     top: 0;
     left: 0;
+    opacity: 0.5;
     background-color: #333;
     color: #ccc;
     width: 100vw;
@@ -156,8 +147,9 @@
     border: none;
     cursor: pointer;
   }
-</style>#onboarding li {
-#onboarding li {
+
+/*   #onboarding li {
   font-size: 1rem;
   text-align: left;
-}
+} */
+</style>
