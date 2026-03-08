@@ -2,24 +2,25 @@
 
 <template>
   <a-entity
-        light="type: point; intensity: 1; color: red"
-        position="0 1.9 0"
+    light="type: point; intensity: 1; color: red"
+    position="0 1.9 0"
   ></a-entity>
 
-  <a-entity
+  <!--   <a-entity
         gltf-model="#startfloor"
         position="0 0 0"
         rotation="0 -90 0"
         scale="0.0126 0.0126 0.0126"
         material="emissiveIntensity: 0"
-      ></a-entity>
+      ></a-entity> -->
 
-<!--   <a-entity
-      geometry="primitive: plane; height: 2.5; width: 2.5"
-      rotation="-90 0 0"
-      position="0 0 0"
-      id="floor"
-  ></a-entity> -->
+  <a-entity
+    geometry="primitive: plane; height: 2.5; width: 2.5"
+    rotation="-90 0 0"
+    position="0 0 0"
+    material="color: #454545; metalness: 1;"
+    id="floor"
+  ></a-entity>
 
   <a-entity
     geometry="primitive: plane; height: 2.5; width: 2.5"

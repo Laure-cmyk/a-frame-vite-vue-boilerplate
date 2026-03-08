@@ -2,7 +2,7 @@ AFRAME.registerComponent('camera-tween', {
   schema: {
     speed: { type: 'number', default: 0.2 },
     startZ: { type: 'number', default: -2.5 },
-    endZ: { type: 'number', default: -10.5 },
+    endZ: { type: 'number', default: -9.5 },
     triggerZ: { type: 'number', default: -1.5 },
     corridorStartZ: { type: 'number', default: -1.25 },
     corridorEndZ: { type: 'number', default: -11.25 },
